@@ -166,13 +166,248 @@ img { width:100%; max-width:400px; border-radius:8px; margin-top:10px; display:b
 
 </main>
 
-<footer style="text-align: center; padding: 20px; margin-top: 30px; border-top: 1px solid #ddd;">
-  <p style="margin-bottom: 12px;">
-    <a href="https://bhagwal.pk" style="display: inline-block; padding: 10px 18px; background-color: #0b5ed7; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold;">
-      ← Visit Bhagwal.pk (Official Village Portal)
-    </a>
-  </p>
-  <p>© 2026 All rights reserved by Govt Boys High School Bhagwal former student.</p>
+<style>
+  .gbhs-footer {
+    --footer-bg: #f1f5fb;         /* ہلکا نیلا بیک گراؤنڈ (Soft Ice Blue) */
+    --footer-ink: #0f294a;        /* گہرا نیلا ٹیکسٹ (Deep Navy) */
+    --footer-muted: #475569;      /* سلیٹی نیلا (Slate) */
+    --footer-accent: #1d4ed8;     /* پرائمری نیلا (Royal Blue) */
+    --footer-border: #d4e0f0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--footer-bg);
+    color: var(--footer-ink);
+    border-top: 3px solid var(--footer-accent);
+    padding-top: 48px;
+    margin-top: 60px;
+  }
+
+  .gbhs-footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .gbhs-footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 36px;
+  }
+
+  /* Tribute Identity Column */
+  .footer-brand-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .footer-emblem {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: #dbeafe;
+    color: var(--footer-accent);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .footer-brand-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: var(--footer-ink);
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+
+  .footer-brand-subtitle {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--footer-accent);
+    letter-spacing: 0.8px;
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+
+  .footer-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--footer-muted);
+    margin: 0 0 18px 0;
+    max-width: 380px;
+  }
+
+  .footer-official-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 16px;
+    background: var(--footer-accent);
+    border-radius: 8px;
+    transition: background 0.2s ease;
+  }
+
+  .footer-official-link:hover {
+    background: #1e40af;
+    color: #ffffff;
+  }
+
+  /* Link Columns */
+  .footer-col-heading {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--footer-ink);
+    margin: 0 0 16px 0;
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: var(--footer-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--footer-accent);
+    text-decoration: underline;
+  }
+
+  /* Tribute Disclaimer Banner */
+  .footer-disclaimer {
+    background: #e0ecff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--footer-ink);
+  }
+
+  /* Bottom Bar */
+  .gbhs-footer-bottom {
+    border-top: 1px solid var(--footer-border);
+    padding: 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--footer-muted);
+  }
+
+  .gbhs-footer-bottom a {
+    color: var(--footer-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .gbhs-footer-bottom a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .gbhs-footer-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .gbhs-footer-bottom {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>
+
+<footer class="gbhs-footer">
+  <div class="gbhs-footer-container">
+    <div class="gbhs-footer-grid">
+      
+      
+      <div>
+        <div class="footer-brand-top">
+          <div class="footer-emblem" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="footer-brand-title">Govt Boys High School Bhagwal</h2>
+            <span class="footer-brand-subtitle">Alumni Tribute • Kharian Tehsil, Gujrat</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          A tribute by a former student honoring Government Boys High School Bhagwal and documenting schools &amp; education in Bhagwal, Kharian Tehsil.
+        </p>
+        <a href="https://bhagwal.pk" class="footer-official-link">
+          &larr; Visit Bhagwal.pk (Official Village Portal)
+        </a>
+      </div>
+
+      <!-- Column 2: Schools in Bhagwal -->
+      <div>
+        <h3 class="footer-col-heading">Schools in Bhagwal</h3>
+        <ul class="footer-links">
+          <li><a href="#gbhs-bhagwal">Govt. Boys High School Bhagwal</a></li>
+          <li><a href="#gghs-bhagwal">Govt. Girls High School Bhagwal</a></li>
+          <li><a href="#gbps-bhagwal">Govt. Boys Primary School Bhagwal</a></li>
+          <li><a href="#ggps-bhagwal">Govt. Girls Primary School Bhagwal</a></li>
+          <li><a href="#almas-academy">Almas Academy (Bhagwal Campus)</a></li>
+          <li><a href="#ali-public-school">Ali Public School (APS Bhagwal)</a></li>
+          <li><a href="#education-kharian">Education in Kharian Tehsil</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Reference & Regional Resources -->
+      <div>
+        <h3 class="footer-col-heading">Village &amp; Education Links</h3>
+        <ul class="footer-links">
+          <li><a href="https://bhagwal.pk" target="_blank" rel="noopener">Bhagwal Landmarks &amp; Institutions</a></li>
+          <li><a href="https://bhagwal.pk" target="_blank" rel="noopener">Village Heritage &amp; History</a></li>
+          <li><a href="https://bisegrw.edu.pk" target="_blank" rel="noopener">BISE Gujranwala (Regional Board)</a></li>
+          <li><a href="https://punjab.gov.pk" target="_blank" rel="noopener">School Education Dept. Punjab</a></li>
+          <li><a href="https://wikipedia.org" target="_blank" rel="noopener">Bhagwal, Gujrat (Wikipedia)</a></li>
+          <li><a href="mailto:info@bhagwal.pk">Submit School Info / Alumni Story</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Unofficial Tribute Disclaimer -->
+    <div class="footer-disclaimer">
+      <strong>Disclaimer:</strong> This platform is an independent alumni tribute and educational directory created by a former student to honor GBHS Bhagwal and highlight education in Bhagwal, Kharian Tehsil. It is not an official government or school administration website.
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="gbhs-footer-bottom">
+      <div>
+        &copy; 2026 All rights reserved by <strong>Govt Boys High School Bhagwal former student</strong>.
+      </div>
+      <div>
+        Initiative of <a href="https://bhagwal.pk">Bhagwal.pk</a> • By <a href="https://bhagwal.pk">Murshad87</a>
+      </div>
+    </div>
+  </div>
 </footer>
 
 </body>
